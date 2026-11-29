@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0A6EBD"><title>OneTrip — Explore More, Travel Better</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css"></head><body>
+<div class="layout"><aside class="sidebar"><a class="logo" data-go="home"><i>✦</i> OneTrip</a><small class="side-label">MENU</small>
+<button class="side-link active" data-go="home">⌂　Beranda</button><button class="side-link" data-go="packages">▣　Paket Wisata</button><button class="side-link" data-go="nonpackage">✈　Non-Paket</button><button class="side-link" data-go="cart">▤　Keranjang <em id="cart-count">0</em></button><button class="side-link" data-go="orders">▤　Pesanan</button><button class="side-link" data-go="profile">◉　Profil</button><button class="side-link admin-nav hidden" data-go="admin">⚙　Kelola Wisata</button>
+<div class="side-promo">✈<b>Explore More,<br>Travel Better.</b><small>Petualangan baru menunggumu.</small></div><small class="copyright">© 2026 OneTrip</small></aside>
+<main><header class="topbar"><a class="logo mobile-logo" data-go="home"><i>✦</i> OneTrip</a><span>Temukan perjalanan terbaikmu</span><button class="bell">♧<b></b></button></header>
+<div class="content">
+<section class="screen active" id="auth">
+  <div class="auth-wrap">
+    <div class="auth-brand"><span>✦</span><b>OneTrip</b><small>Explore More, Travel Better</small></div>
+    <div class="auth-card">
+      <div class="eyebrow">SELAMAT DATANG</div><h1 id="auth-title">Masuk ke OneTrip</h1>
+      <p class="muted" id="auth-desc">Masuk untuk menyimpan rencana perjalananmu.</p>
+      <form id="auth-form">
+        <div class="form-block hidden" id="name-field"><label>Nama lengkap</label><input id="auth-name" autocomplete="name" placeholder="Nama kamu"></div>
+        <div class="form-block"><label>Email</label><input id="auth-email" type="email" autocomplete="username" required placeholder="nama@email.com"></div>
+        <div class="form-block"><label>Password</label><input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="Minimal 6 karakter"></div>
+        <button class="cta wide" id="auth-submit" type="submit">Masuk →</button>
+      </form>
+      <p class="auth-switch"><span id="auth-switch-label">Belum punya akun?</span> <button id="auth-switch" type="button">Daftar</button></p>
+      <div class="demo-note"><b>Akun demo admin</b><br>Email: admin@onetrip.demo<br>Password: admin123</div>
+    </div>
+  </div>
+</section>
+<section class="screen active" id="home"><div class="eyebrow">● WAKTUNYA JELAJAHI DUNIA</div><h1>Mau liburan<br>ke mana<span class="orange">?</span></h1><p class="muted">Temukan perjalanan terbaik bersama OneTrip <span class="orange">✦</span></p>
+<label class="search"><span>⌕</span><input id="dest-search" placeholder="Cari destinasi..."><button id="dest-btn">Cari</button></label>
+<div class="hero"><img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1400&q=85" alt="Pemandangan alam"><div class="shade"></div><div class="hero-copy"><small>REKOMENDASI MINGGU INI</small><h2>Temukan cerita<br>di setiap perjalanan.</h2><p>Jelajahi tempat yang selalu ingin kamu kunjungi.</p><button class="light-btn" data-go="packages">Jelajahi sekarang ↗</button></div><div class="dots">● ○ ○</div></div>
+<div class="quick"><button data-go="packages"><i>▣</i><b>Paket Wisata</b><small>Liburan praktis</small></button><button data-go="nonpackage"><i>▱</i><b>Non-Paket</b><small>Atur perjalananmu</small></button></div>
+<div class="section-head"><div><small class="eyebrow">PILIHAN UNTUKMU</small><h2>Rekomendasi Destinasi</h2></div><button class="link" data-go="packages">Lihat Semua →</button></div>
+<div class="destinations"><button data-pkg="jogja"><img data-image-id="jogja" src="https://images.unsplash.com/photo-1596402184320-417e7178b2cd?auto=format&fit=crop&w=700&q=80"><b>Yogyakarta</b><small>Budaya & sejarah</small></button><button data-pkg="bali"><img data-image-id="bali" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=700&q=80"><b>Bali</b><small>Pantai & alam</small></button><button data-pkg="bandung"><img data-image-id="bandung" src="https://images.unsplash.com/photo-1519681407780-8e6c2a5a8a1b?auto=format&fit=crop&w=700&q=80"><b>Bandung</b><small>Alam & kuliner</small></button></div></section>
+
+<section class="screen" id="packages"><div class="eyebrow">RANCANG LIBURANMU</div><h1>Paket Wisata</h1><p class="muted">Perjalanan seru, semua sudah kami siapkan.</p><label class="search"><span>⌕</span><input id="pkg-search" placeholder="Cari paket wisata..."></label><div class="tabs"><button class="chosen" data-filter="Favorit">♡ Favorit</button><button data-filter="Lokal">Lokal</button><button data-filter="Internasional">Internasional</button></div><div id="pkg-list" class="pkg-list"></div></section>
+
+<section class="screen" id="detail"><button class="back" data-go="packages">← Kembali ke Paket Wisata</button><div class="detail-photo"><img id="detail-img" src="" alt="Foto destinasi"><span>▧ 1/5</span></div><div class="eyebrow">PAKET PILIHAN</div><h1 id="detail-name">Jogja Heritage Trip</h1><div class="rating">★ 4.8 <small>(12rb ulasan)</small></div><div class="price"><b id="detail-price"></b><small>/pax</small><span class="green-pill">Best choice</span></div><hr><h3>Fasilitas perjalanan</h3><div class="facilities"><div>▰<small>Transport</small></div><div>▱<small>Hotel</small></div><div>▧<small>Tiket Wisata</small></div><div>♨<small>Kuliner</small></div></div><hr><h3>Tentang perjalanan</h3><p id="detail-desc" class="muted">Jelajahi pesona Yogyakarta melalui perjalanan budaya dan landmark bersejarah.</p><div class="sticky"><div><small>Mulai dari</small><b id="detail-bottom"></b></div><button class="cta" data-go="booking">Pesan Sekarang →</button></div></section>
+
+<section class="screen" id="booking"><button class="back" data-go="detail">← Kembali ke detail paket</button><div class="eyebrow">SATU LANGKAH LAGI</div><h1>Pesan Paket</h1><p class="muted">Lengkapi detail perjalananmu.</p><div class="summary"><img id="booking-img" src=""><div><b id="booking-name"></b><strong id="booking-price"></strong><small>★ 4.8 · Paket wisata pilihan</small></div></div><div class="form-block"><label>Tanggal Keberangkatan</label><input type="date" id="date"></div><div class="form-block"><label>Jumlah Orang</label><div class="quantity"><button id="minus">−</button><b id="qty">1</b><small>orang</small><button id="plus">+</button></div></div><div class="cost"><div><span>Subtotal</span><b id="subtotal"></b></div><div><span>Biaya Layanan</span><b>Rp 5.000</b></div><hr><div class="total"><b>Total Pembayaran</b><strong id="total"></strong></div></div><button class="cta wide" id="continue">Lanjut ke Pembayaran →</button><p class="secure">♧ Pembayaran aman dan data kamu terlindungi.</p></section>
+
+<section class="screen" id="payment"><button class="back" data-go="booking">← Kembali</button><div class="eyebrow">LANGKAH TERAKHIR</div><h1>Pembayaran</h1><p class="muted">Pilih metode pembayaran yang paling nyaman.</p><h3>Metode Pembayaran</h3><div class="pay-list">
+<label class="pay selected"><input type="radio" name="pay" value="GoPay" checked><i></i><b class="pay-logo">G</b><strong>GoPay</strong><span>›</span></label>
+<label class="pay"><input type="radio" name="pay" value="DANA"><i></i><b class="pay-logo">D</b><strong>DANA</strong><span>›</span></label>
+<label class="pay"><input type="radio" name="pay" value="BRI Virtual Account"><i></i><b class="pay-logo">BRI</b><strong>BRI Virtual Account</strong><span>›</span></label>
+<label class="pay"><input type="radio" name="pay" value="BCA Virtual Account"><i></i><b class="pay-logo">BCA</b><strong>BCA Virtual Account</strong><span>›</span></label>
+<label class="pay"><input type="radio" name="pay" value="ShopeePay"><i></i><b class="pay-logo">S</b><strong>ShopeePay</strong><span>›</span></label>
+<label class="pay"><input type="radio" name="pay" value="Transfer Bank"><i></i><b class="pay-logo">↗</b><strong>Transfer Bank</strong><span>›</span></label></div>
+<button class="promo" id="promo-toggle">％　 <span><b>Punya kode promo?</b><small>Gunakan di sini</small></span>　›</button><div id="promo-entry" class="promo-entry hidden"><input id="promo-code" placeholder="Masukkan kode promo"><button id="apply">Pakai</button></div><div class="pay-total"><span>Total pembayaran</span><b id="pay-total"></b></div><button class="cta wide" id="pay-now">Bayar Sekarang →</button><p class="secure">♧ Transaksi terenkripsi dan aman.</p></section>
+
+<section class="screen success" id="success"><div class="check">✓</div><span class="green-pill">BOOKING CONFIRMED</span><h1>Pemesanan<br>Berhasil!</h1><p>Selamat! Perjalananmu ke <b id="success-dest">Jogja</b> telah dipesan.</p><div class="booking-code"><small>Kode Booking</small><div><b>JT7248392</b><button id="copy">▢</button></div><small id="copied"></small></div><button class="cta wide" data-go="orders">Lihat Detail Pesanan →</button><button class="outline wide" data-go="home">Kembali ke Beranda</button><div class="temple"><span>✦</span><div></div><i></i></div></section>
+
+<section class="screen" id="nonpackage"><div class="eyebrow">BEBAS ATUR PERJALANAN</div><h1>Non-Paket</h1><p class="muted">Pilih layanan sesuai gaya liburanmu.</p><div class="services"><button data-service="Tiket Pesawat">✈<b>Tiket Pesawat</b><small>Terbang ke tujuanmu</small></button><button data-service="Hotel">▱<b>Hotel</b><small>Istirahat lebih nyaman</small></button><button data-service="Tiket Wisata">▧<b>Tiket Wisata</b><small>Masuk tempat favorit</small></button><button data-service="Kuliner">♨<b>Kuliner</b><small>Cicipi rasa lokal</small></button></div><div class="feature"><img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80"><div><div class="eyebrow">TRAVEL YOUR WAY</div><h2>Rencanakan perjalanan versimu</h2><p class="muted">Gabungkan layanan yang kamu butuhkan dalam satu keranjang.</p><button class="link" data-go="cart">Lihat keranjang →</button></div></div></section>
+
+<section class="screen" id="cart"><div class="eyebrow">SIMPAN DULU, PESAN NANTI</div><h1>Keranjang</h1><p class="muted">Semua kebutuhan perjalananmu di satu tempat.</p><div id="cart-items"></div><div class="cost cart-cost" id="cart-cost"><div><b>Total</b><strong id="cart-total">Rp 0</strong></div><button class="cta wide" id="checkout">Checkout →</button></div></section>
+
+<section class="screen" id="orders"><div class="eyebrow">SEMUA PERJALANANMU</div><h1>Pesanan</h1><p class="muted">Pantau perjalananmu dengan mudah.</p><div class="tabs"><button class="chosen" data-order="Aktif">Aktif</button><button data-order="Selesai">Selesai</button></div><div id="order-content"></div></section>
+
+<section class="screen" id="admin">
+<button class="back" data-go="profile">← Kembali ke Profil</button>
+<div class="eyebrow">PENGELOLAAN KONTEN</div><h1>Kelola Wisata</h1>
+<p class="muted">Admin dapat mengganti foto destinasi untuk kebutuhan demo. Perubahan tersimpan di perangkat ini.</p>
+<div class="admin-notice">Mode demo lokal — perubahan foto tidak otomatis tersinkron ke perangkat lain.</div>
+<div id="admin-packages" class="admin-list"></div>
+</section>
+
+<section class="screen" id="profile"><div class="profile-cover"></div><div class="profile"><div class="avatar" id="profile-avatar">N</div><h2 id="profile-name">Nama Pengguna</h2><p class="muted" id="profile-email">user@email.com</p><span class="green-pill">✦ OneTrip Member</span></div><div class="profile-menu"><button data-go="orders">▤　Pesanan Saya <span>›</span></button><button>♡　Wishlist <span>›</span></button><button>⚙　Pengaturan <span>›</span></button><button>ⓘ　Bantuan <span>›</span></button><button class="admin-profile hidden" data-go="admin">▧　Kelola Foto Wisata <span>›</span></button><button id="logout-btn" class="logout-btn">⇥　Keluar dari Akun <span>›</span></button></div><p class="slogan">Explore More, Travel Better. ✦</p></section>
+</div><nav class="bottom"><button class="active" data-go="home">⌂<small>Beranda</small></button><button data-go="packages">⌕<small>Explore</small></button><button data-go="orders">▤<small>Pesanan</small></button><button data-go="profile">◉<small>Profil</small></button></nav></main></div><div id="toast"></div><script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Service worker:", err)));
+}
+</script></body></html>
